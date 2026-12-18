@@ -1,0 +1,128 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101936;
+  color: white;
+  text-align: center;
+}
+
+header {
+  background: linear-gradient(120deg, #12345a, #32145b);
+  padding: 30px;
+}
+
+h1 {
+  color: #ffd166;
+  font-size: 32px;
+}
+
+header p {
+  color: #dce6ff;
+}
+
+main {
+  max-width: 850px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+h2 {
+  color: #ffd166;
+}
+
+.circuit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 40px 0;
+  flex-wrap: wrap;
+}
+
+.battery {
+  font-size: 55px;
+}
+
+.wire {
+  width: 65px;
+  height: 6px;
+  background: #aaa;
+  border-radius: 5px;
+}
+
+#switch {
+  padding: 12px 22px;
+  background: #555;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+#bulb {
+  font-size: 55px;
+  filter: grayscale(1);
+  transition: 0.3s;
+}
+
+#status {
+  margin-top: 25px;
+}
+
+@media (max-width: 600px) {
+  .wire {
+    width: 25px;
+  }
+
+  h1 {
+    font-size: 25px;
+  }
+}
+voltage-control {
+  background: #18294b;
+  padding: 20px;
+  border-radius: 15px;
+  margin-top: 35px;
+}
+
+#voltage {
+  width: 80%;
+  cursor: pointer;
+  accent-color: #ffd166;
+}
+
+#voltageValue {
+  color: #ffd166;
+  font-weight: bold;
+}
+calculator {
+  background: #18294b;
+  padding: 25px;
+  border-radius: 15px;
+  margin-top: 25px;
+}
+
+#resistance {
+  width: 80%;
+  accent-color: #ffd166;
+  cursor: pointer;
+}
+
+.meter {
+  background: #071426;
+  border: 2px solid #35d6a0;
+  border-radius: 12px;
+  padding: 15px;
+  margin-top: 20px;
+}
+
+.meter p {
+  color: #35d6a0;
+  font-size: 30px;
+  font-weight: bold;
+}
