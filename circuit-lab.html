@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Series and Parallel Circuit Lab</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+.lab {
+  max-width: 650px;
+  margin: auto;
+  background: #1e293b;
+  padding: 25px;
+  border-radius: 15px;
+}
+button, select {
+  padding: 12px;
+  margin: 10px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+button { background: #facc15; }
+.bulb {
+  font-size: 55px;
+  margin: 15px;
+}
+#result {
+  background: #334155;
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 15px;
+}
+</style>
+</head>
+<body>
+
+<div class="lab">
+<h1>⚡ Circuit Lab</h1>
+<p>Explore how electricity flows in different circuits.</p>
+
+<label>Select circuit:</label><br>
+<select id="type" onchange="updateCircuit()">
+<option value="series">Series Circuit</option>
+<option value="parallel">Parallel Circuit</option>
+</select>
+
+<div id="bulbs">
+<div class="bulb">💡 💡 💡</div>
+</div>
+
+<button onclick="breakBulb()">Break One Bulb</button>
+<button onclick="resetCircuit()">Reset Circuit</button>
+
+<div id="result">
+<h3>Series Circuit</h3>
+<p>Electricity has only one path to flow.</p>
+<p>If one bulb breaks, all bulbs turn off.</p>
+</div>
+</div>
+
+<script>
+let broken = false;
+
+function updateCircuit() {
+  broken = false;
+  show();
+}
+
+function breakBulb() {
+  broken = true;
+  show();
+}
+
+function resetCircuit() {
+  broken = false;
+  show();
+}
+
+function show() {
+  const type = document.getElementById("type").value;
+  const bulbs = document.getElementById("bulbs");
+  const result = document.getElementById("result");
+
+  if (type === "series") {
+    bulbs.innerHTML = broken
+      ? '<div class="bulb">⚫ ⚫ ⚫</div>'
+      : '<div class="bulb">💡 💡 💡</div>';
+
+    result.innerHTML = broken
+      ? '<h3>Series Circuit</h3><p>One bulb is broken. The whole circuit stops working.</p>'
+      : '<h3>Series Circuit</h3><p>Electricity follows one path through all bulbs.</p>';
+  } else {
+    bulbs.innerHTML = broken
+      ? '<div class="bulb">💡 ⚫ 💡</div>'
+      : '<div class="bulb">💡 💡 💡</div>';
+
+    result.innerHTML = broken
+      ? '<h3>Parallel Circuit</h3><p>One bulb is broken, but the other bulbs stay ON.</p>'
+      : '<h3>Parallel Circuit</h3><p>Electricity has separate paths for each bulb.</p>';
+  }
+}
+</script>
+
+</body>
+</html>
